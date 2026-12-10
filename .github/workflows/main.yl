@@ -1,0 +1,27 @@
+name: Windows 11 Workflow
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: # Adds a manual "Run workflow" button in the Actions tab
+
+jobs:
+  windows-job:
+    # Uses GitHub's hosted Windows 11 Arm64 runner (public repositories only)
+    # Change to 'windows-latest' if using a private repository or x64 apps
+    runs-on: windows-11-arm
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Check Windows OS Version
+        shell: pwsh
+        run: |
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsArchitecture
+
+      - name: Run Custom PowerShell Commands
+        shell: pwsh
+        run: |
+          Write-Host "Running on Windows 11!"
+          # Add your commands or script execution below
